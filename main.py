@@ -6,6 +6,7 @@ from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.callbacks import LambdaCallback
 from sklearn.model_selection import train_test_split
 from data import generate_image_dataset
+import matplotlib as plt
 RANDOM_SEED = 42
 
 OUTPUT_EVERY_X_EPOCHS = 5
@@ -61,3 +62,20 @@ for i in range(len(X_test)):
     print(f"  Predicted Class: {predicted_classes[i]}")
 
 
+
+
+def plot_decision_boundary(model, X, y):
+    xx, yy = np.meshgrid(np.linspace(0, 1, 100), np.linspace(0, 1, 100))
+    grid = np.c_[xx.ravel(), yy.ravel()]
+    predictions = np.argmax(model.predict(grid), axis=1)
+    predictions = predictions.reshape(xx.shape)
+    
+    plt.contourf(xx, yy, predictions, alpha=0.3, cmap='coolwarm')
+    plt.scatter(X[:, 0], X[:, 1], c=y, cmap='coolwarm', edgecolors='k')
+    plt.xlabel("Feature 1 (X)")
+    plt.ylabel("Feature 2 (Y)")
+    plt.title("Decision Boundary")
+    plt.savefig('decision_boundary.png', bbox_inches='tight')
+    plt.show()
+
+plot_decision_boundary(model, X, y)
